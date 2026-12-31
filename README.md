@@ -1,59 +1,129 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AZNABLE STORE
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Toko online sederhana berbasis Laravel 12, dibuat sebagai proyek latihan mata kuliah **Pemrograman Web Enterprise (PWE)**.
 
-## About Laravel
+Proyek ini mengikuti buku *Practical Laravel: Develop clean MVC web applications* (Daniel Correa & Paola Vallejo, 2022) dari **Chapter 1 sampai Chapter 28**. Buku menggunakan Laravel 9, sedangkan proyek ini menggunakan Laravel 12.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> Seluruh produk dan harga di aplikasi ini hanya data latihan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Pengunjung**
 
-## Learning Laravel
+- Melihat halaman Home, About, daftar produk, dan detail produk
+- Menambahkan produk ke keranjang dan mengosongkan keranjang
+- Register dan login
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**Pengguna yang sudah login**
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Membeli produk di keranjang menggunakan saldo akun
+- Melihat riwayat pesanan di halaman My Orders
 
-## Laravel Sponsors
+**Admin**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Menambah, mengubah, dan menghapus produk beserta gambarnya
 
-### Premium Partners
+## Teknologi
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Modul | Versi |
+| --- | --- |
+| Laravel Framework | 12.69.2 |
+| PHP | 8.2.12 |
+| Composer | 2.10.3 |
+| Database | MySQL / MariaDB |
+| Tampilan | Blade dan Bootstrap |
 
-## Contributing
+## Instalasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Pastikan PHP 8.2 atau lebih baru, Composer, dan MySQL/MariaDB sudah terpasang dan berjalan.
 
-## Code of Conduct
+1. Clone repository, lalu masuk ke foldernya.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```bash
+   git clone https://github.com/USERNAME/NAMA-REPO.git
+   cd NAMA-REPO
+   ```
 
-## Security Vulnerabilities
+2. Pasang dependensi.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```bash
+   composer install
+   ```
 
-## License
+3. Salin file `.env.example` menjadi `.env`, lalu buat application key.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+   Di Command Prompt Windows, gunakan `copy .env.example .env`.
+
+4. Buat database kosong bernama `ol_store` di phpMyAdmin, lalu sesuaikan `.env`.
+
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=ol_store
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+5. Buat tabel database dan tautan ke folder gambar produk.
+
+   ```bash
+   php artisan migrate
+   php artisan storage:link
+   ```
+
+6. Jalankan aplikasi, lalu buka <http://127.0.0.1:8000>.
+
+   ```bash
+   php artisan serve
+   ```
+
+## Membuat Akun Admin
+
+Akun dari halaman Register selalu memiliki role `client`. Untuk menjadikannya admin:
+
+1. Daftar akun melalui halaman Register.
+2. Buka tabel `users` di phpMyAdmin.
+3. Ubah kolom `role` pada akun tersebut dari `client` menjadi `admin`.
+4. Login, lalu buka `/admin`.
+
+Database awal belum berisi produk. Tambahkan produk melalui `/admin/products`.
+
+## Daftar Halaman
+
+| Halaman | URL | Akses |
+| --- | --- | --- |
+| Home | `/` | Semua |
+| About | `/about` | Semua |
+| Daftar produk | `/products` | Semua |
+| Detail produk | `/products/{id}` | Semua |
+| Keranjang | `/cart` | Semua |
+| Login | `/login` | Belum login |
+| Register | `/register` | Belum login |
+| My Orders | `/my-account/orders` | Sudah login |
+| Panel admin | `/admin` | Admin |
+| Kelola produk | `/admin/products` | Admin |
+
+## Progres Latihan
+
+- [x] Chapter 1–8: Instalasi, konsep MVC, layout, halaman Home dan About
+- [x] Chapter 9–14: Database MySQL, migration, model, dan daftar produk
+- [x] Chapter 15–20: Panel admin, CRUD produk, gambar, dan validasi
+- [x] Chapter 21–23: Login, register, dan pembatasan akses admin
+- [x] Chapter 24–28: Session, keranjang, pembelian, dan halaman pesanan
+
+Chapter 29–30 tentang deployment ke cloud tidak dikerjakan.
+
+## Referensi
+
+Correa, D., & Vallejo, P. (2022). *Practical Laravel: Develop clean MVC web applications*.
+
+## Pembuat
+
+**Dava Ibnu Parsya**
+Proyek latihan mata kuliah Pemrograman Web Enterprise
